@@ -16,3 +16,21 @@ python -m src.pipeline --input ./data
 
 # Run tests
 pytest tests/ --cov=src
+
+Architecture Diagram
+
+┌─────────────────┐
+│   CLI / API     │
+└────────┬────────┘
+         │
+┌────────▼────────┐
+│   Pipeline      │
+│  (orchestrator) │
+└────────┬────────┘
+         │
+┌────────▼────────┐
+│  Extractors     │
+│ • TextExtractor │
+│ • JsonExtractor │
+│ • PDFExtractor  │
+└─────────────────┘
